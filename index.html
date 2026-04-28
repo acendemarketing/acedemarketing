@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acende Marketing — Proposta de Parceria</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire:    #E8873A;
+    --ember:   #C45E1A;
+    --spark:   #F5A55C;
+    --coal:    #1A1410;
+    --coal2:   #221C16;
+    --coal3:   #2E251C;
+    --coal4:   #3D3026;
+    --straw:   #F5F0E8;
+    --muted:   #8A7E6E;
+    --text:    #F0EAE0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--coal);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 36px 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 0 60px;
+    position: relative;
+  }
+
+  /* glow blob */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: -180px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle at 40% 40%, rgba(232,135,58,.18) 0%, rgba(196,94,26,.06) 45%, transparent 72%);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: .7; transform: scale(1.08); }
+  }
+
+  /* logo mark */
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 56px;
+    animation: fadeUp .6s ease both;
+  }
+
+  .flame-icon {
+    width: 36px;
+    height: 36px;
+    position: relative;
+  }
+
+  .flame-icon svg { width: 100%; height: 100%; }
+
+  .brand-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--straw);
+    letter-spacing: .04em;
+  }
+
+  .brand-name span { color: var(--fire); }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--fire);
+    font-weight: 500;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp .6s .1s ease both;
+    opacity: 0;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--fire);
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 7.5vw, 78px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+    animation: fadeUp .7s .2s ease both;
+    opacity: 0;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--fire);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 500px;
+    margin-top: 24px;
+    line-height: 1.75;
+    font-weight: 300;
+    animation: fadeUp .7s .35s ease both;
+    opacity: 0;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .slogan-strip {
+    margin-top: 40px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(232,135,58,.2);
+    border-bottom: 1px solid rgba(232,135,58,.2);
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--spark);
+    letter-spacing: .02em;
+    animation: fadeUp .7s .5s ease both;
+    opacity: 0;
+  }
+
+  /* ── INTRO ── */
+  .intro-block {
+    background: var(--coal2);
+    border: 1px solid rgba(232,135,58,.18);
+    border-left: 3px solid var(--fire);
+    padding: 44px 44px 44px 40px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-block::before {
+    content: '"';
+    font-family: 'Fraunces', serif;
+    font-size: 200px;
+    color: rgba(232,135,58,.05);
+    position: absolute;
+    top: -40px;
+    left: 12px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .intro-block p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #c8bfb2;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .intro-block strong { color: var(--spark); font-weight: 500; }
+
+  /* ── SECTION LABELS ── */
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--fire);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 4.5vw, 42px);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 36px;
+  }
+
+  h2 em { font-style: italic; color: var(--spark); }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(232,135,58,.12);
+    border: 1px solid rgba(232,135,58,.12);
+    margin-bottom: 72px;
+  }
+
+  .svc-item {
+    background: var(--coal2);
+    padding: 32px 28px;
+    transition: background .25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .svc-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--fire);
+    transition: width .3s ease;
+  }
+
+  .svc-item:hover { background: var(--coal3); }
+  .svc-item:hover::before { width: 100%; }
+
+  .svc-num {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    color: rgba(232,135,58,.2);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .svc-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--straw);
+  }
+
+  .svc-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── PLANS ── */
+  .plans-section { margin-bottom: 72px; }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .plan-card {
+    border: 1px solid rgba(232,135,58,.2);
+    padding: 40px 36px;
+    position: relative;
+    background: var(--coal2);
+    transition: border-color .2s;
+  }
+
+  .plan-card:hover { border-color: rgba(232,135,58,.4); }
+
+  .plan-card.featured {
+    border-color: var(--fire);
+    background: linear-gradient(150deg, var(--coal3) 0%, var(--coal2) 100%);
+  }
+
+  .plan-card.featured::before {
+    content: 'MAIS ESCOLHIDO';
+    position: absolute;
+    top: -1px; right: 24px;
+    background: var(--fire);
+    color: var(--coal);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    padding: 5px 14px;
+  }
+
+  .plan-name {
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--fire);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .plan-price {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--straw);
+    margin-bottom: 4px;
+  }
+
+  .plan-price sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    vertical-align: baseline;
+  }
+
+  .plan-plus {
+    font-size: 13px;
+    color: var(--spark);
+    font-weight: 500;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  .plan-items {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .plan-items li {
+    font-size: 13px;
+    color: #bbb0a4;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .plan-items li::before {
+    content: '→';
+    color: var(--fire);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .plan-tag {
+    display: inline-block;
+    background: rgba(232,135,58,.1);
+    border: 1px solid rgba(232,135,58,.28);
+    color: var(--spark);
+    font-size: 11px;
+    padding: 4px 14px;
+    letter-spacing: .06em;
+  }
+
+  /* ── COMMISSION ── */
+  .comm-block {
+    background: var(--coal2);
+    border: 1px solid rgba(232,135,58,.18);
+    padding: 40px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .comm-block::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,135,58,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .comm-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .comm-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .comm-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comm-table th {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--fire);
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(232,135,58,.18);
+    font-weight: 500;
+  }
+
+  .comm-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #bbb0a4;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    font-weight: 300;
+  }
+
+  .comm-table td strong { color: var(--spark); font-weight: 600; }
+  .comm-table tr:last-child td { border-bottom: none; }
+  .comm-table tr:hover td { background: rgba(232,135,58,.03); }
+
+  .winner { background: rgba(232,135,58,.06) !important; }
+  .winner td { color: var(--text) !important; }
+
+  /* ── TERMS ── */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(232,135,58,.1);
+    border: 1px solid rgba(232,135,58,.1);
+    margin-bottom: 72px;
+  }
+
+  .term-item {
+    background: var(--coal2);
+    padding: 30px 20px;
+    text-align: center;
+    transition: background .2s;
+  }
+
+  .term-item:hover { background: var(--coal3); }
+
+  .term-icon { font-size: 26px; margin-bottom: 12px; }
+
+  .term-val {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--fire);
+    margin-bottom: 4px;
+  }
+
+  .term-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  /* ── CTA ── */
+  .cta-block {
+    text-align: center;
+    padding: 72px 48px;
+    border: 1px solid rgba(232,135,58,.22);
+    background: linear-gradient(150deg, var(--coal3) 0%, var(--coal2) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 320px;
+    background: radial-gradient(ellipse, rgba(232,135,58,.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-block h2 { margin-bottom: 16px; }
+
+  .cta-block p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--fire);
+    color: var(--coal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 17px 44px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    position: relative;
+  }
+
+  .cta-btn:hover {
+    background: var(--spark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(232,135,58,.3);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+
+  .footer-left { display: flex; align-items: center; gap: 10px; }
+
+  .footer-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--straw);
+  }
+
+  .footer-brand span { color: var(--fire); }
+
+  .footer-info {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--fire) 0%, transparent 55%);
+    margin: 56px 0;
+    opacity: .3;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .page { padding: 0 20px 60px; }
+    .plans-grid, .services-grid { grid-template-columns: 1fr; }
+    .terms-grid { grid-template-columns: 1fr 1fr; }
+    .intro-block { padding: 28px 24px; }
+    .plan-card { padding: 32px 24px; }
+    .comm-block { padding: 28px 20px; }
+    .comm-table th, .comm-table td { padding: 10px 8px; font-size: 12px; }
+    .cta-block { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="brand-mark">
+      <div class="flame-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 32C11.373 32 6 26.627 6 20c0-4.5 2-8 5-10.5-.5 2.5.5 4.5 2 5.5C13 9 16 5 18 2c0 5 3 8 4.5 9.5 1-1.5 1.5-3.5 1-5.5C26.5 8.5 30 13 30 20c0 6.627-5.373 12-12 12z" fill="#E8873A" opacity=".9"/>
+          <path d="M18 28c-3.314 0-6-2.686-6-6 0-2.5 1.5-4.5 3-5.5 0 1.5.8 2.8 2 3.5C17 17.5 18 15 18 13c0 3 2 5 3 6 .5-.8.8-1.8.7-2.8C23.5 17.5 24 19 24 22c0 3.314-2.686 6-6 6z" fill="#F5A55C"/>
+        </svg>
+      </div>
+      <div class="brand-name">Acende<span>.</span>Marketing</div>
+    </div>
+
+    <div class="eyebrow">Proposta de parceria estratégica</div>
+
+    <h1>Seu propósito<br>merece ser <em>visto.</em></h1>
+
+    <p class="hero-sub">
+      Para <strong>infoprodutores</strong> que querem transformar conhecimento em receita recorrente — sem perder tempo com legenda, design e calendário de posts.
+    </p>
+
+    <div class="slogan-strip">
+      Conteúdo com intenção. Resultado com propósito.
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <div class="intro-block">
+    <p>
+      Você tem o conhecimento. Tem o produto. Tem a audiência em potencial.<br><br>
+      O que falta é uma <strong>presença digital consistente, profissional e estratégica</strong> — que converta seguidores em compradores enquanto você faz o que melhor sabe fazer: criar conteúdo e transformar vidas.<br><br>
+      A Acende Marketing cuida de tudo isso por você. Do ebook à plataforma de vendas, do design ao calendário editorial — <strong>uma parceria real, orientada a resultado.</strong>
+    </p>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section style="margin-bottom: 72px;">
+    <div class="sec-label">O que está incluído</div>
+    <h2>Tudo que você precisa,<br><em>em um só lugar.</em></h2>
+
+    <div class="services-grid">
+      <div class="svc-item">
+        <div class="svc-num">01</div>
+        <div class="svc-title">Criação do Ebook</div>
+        <div class="svc-desc">Desenvolvimento completo do seu infoproduto — estrutura, conteúdo, design e diagramação profissional prontos para vender.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Publicação na Plataforma</div>
+        <div class="svc-desc">Configuração completa em Hotmart, Kiwify, Eduzz ou similar — com página de vendas otimizada para conversão.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Gestão de Social Media</div>
+        <div class="svc-desc">Criação e publicação de conteúdo estratégico voltado para posicionamento de autoridade e geração de vendas.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">04</div>
+        <div class="svc-title">Estratégia de Conteúdo</div>
+        <div class="svc-desc">Calendário editorial mensal, planejamento de lançamentos e estratégia alinhada ao seu produto e audiência.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">05</div>
+        <div class="svc-title">Design & Identidade Visual</div>
+        <div class="svc-desc">Posts, stories, artes de divulgação e materiais visuais com identidade consistente e profissional em cada peça.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">06</div>
+        <div class="svc-title">Relatórios de Resultado</div>
+        <div class="svc-desc">Acompanhamento mensal de métricas — alcance, engajamento e vendas — com relatório claro e detalhado.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="plans-section">
+    <div class="sec-label">Modelos de parceria</div>
+    <h2>Escolha o formato<br>que faz sentido para você.</h2>
+
+    <div class="plans-grid">
+
+      <div class="plan-card featured">
+        <div class="plan-name">Parceria Ativa</div>
+        <div class="plan-price">R$&thinsp;350<sub>/mês</sub></div>
+        <div class="plan-plus">+ comissão sobre as vendas</div>
+        <ul class="plan-items">
+          <li>Taxa de manutenção mensal de R$&nbsp;350</li>
+          <li><strong>40%</strong> de comissão — produtos até R$&nbsp;97</li>
+          <li><strong>30%</strong> de comissão — produtos acima de R$&nbsp;97</li>
+          <li>Investimento inicial reduzido</li>
+          <li>Crescemos juntos — risco compartilhado</li>
+        </ul>
+        <span class="plan-tag">Menor risco inicial</span>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-name">Parceria Premium</div>
+        <div class="plan-price">R$&thinsp;1.600<sub>/mês</sub></div>
+        <div class="plan-plus">+ 20% sobre vendas · sem taxa extra</div>
+        <ul class="plan-items">
+          <li>Sem taxa de manutenção adicional</li>
+          <li><strong>20%</strong> de comissão sobre todas as vendas</li>
+          <li>Comissão única independente do ticket</li>
+          <li>Ideal para maior volume ou ticket alto</li>
+          <li>Custo mensal previsível e controlado</li>
+        </ul>
+        <span class="plan-tag">Menor comissão</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TABELA DE COMISSÕES -->
+  <div class="comm-block">
+    <div class="comm-title">Simulação de cenários</div>
+    <div class="comm-subtitle">Quanto cada parceria representa no seu faturamento em diferentes fases.</div>
+    <table class="comm-table">
+      <thead>
+        <tr>
+          <th>Cenário</th>
+          <th>Vendas/mês</th>
+          <th>Ticket</th>
+          <th>Parceria Ativa</th>
+          <th>Parceria Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Começo</td>
+          <td>20 vendas</td>
+          <td>R$&nbsp;67</td>
+          <td><strong>R$&nbsp;886</strong> total</td>
+          <td><strong>R$&nbsp;1.868</strong> total</td>
+        </tr>
+        <tr>
+          <td>Crescimento</td>
+          <td>50 vendas</td>
+          <td>R$&nbsp;97</td>
+          <td><strong>R$&nbsp;2.290</strong> total</td>
+          <td><strong>R$&nbsp;2.570</strong> total</td>
+        </tr>
+        <tr>
+          <td>Produto médio</td>
+          <td>30 vendas</td>
+          <td>R$&nbsp;197</td>
+          <td><strong>R$&nbsp;2.123</strong> total</td>
+          <td><strong>R$&nbsp;2.782</strong> total</td>
+        </tr>
+        <tr class="winner">
+          <td>Alto volume</td>
+          <td>100 vendas</td>
+          <td>R$&nbsp;97</td>
+          <td><strong>R$&nbsp;4.230</strong> total</td>
+          <td><strong>R$&nbsp;3.540</strong> total</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TERMOS -->
+  <section style="margin-bottom: 72px;">
+    <div class="sec-label">Termos gerais</div>
+    <h2>Simples, claro<br>e sem surpresas.</h2>
+    <div class="terms-grid">
+      <div class="term-item">
+        <div class="term-icon">📅</div>
+        <div class="term-val">6 meses</div>
+        <div class="term-lbl">Contrato mínimo</div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">📊</div>
+        <div class="term-val">Mensal</div>
+        <div class="term-lbl">Relatório de vendas e métricas</div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">🔥</div>
+        <div class="term-val">Exclusivo</div>
+        <div class="term-lbl">Dedicação total ao seu nicho</div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">💬</div>
+        <div class="term-val">WhatsApp</div>
+        <div class="term-lbl">Canal direto de comunicação</div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">✅</div>
+        <div class="term-val">Aprovação</div>
+        <div class="term-lbl">Todo conteúdo revisado por você</div>
+      </div>
+      <div class="term-item">
+        <div class="term-icon">📈</div>
+        <div class="term-val">Trimestral</div>
+        <div class="term-lbl">Revisão de estratégia conjunta</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="sec-label" style="text-align:center; margin-bottom:16px;">Próximo passo</div>
+    <h2>Pronto para <em>acender</em><br>sua presença digital?</h2>
+    <p>Vamos conversar sobre o seu produto e definir juntos o melhor modelo de parceria para o seu momento.</p>
+    <a class="cta-btn" href="https://wa.me/5521965398353" target="_blank">Quero fechar parceria →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="flame-icon" style="width:22px;height:22px;">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 32C11.373 32 6 26.627 6 20c0-4.5 2-8 5-10.5-.5 2.5.5 4.5 2 5.5C13 9 16 5 18 2c0 5 3 8 4.5 9.5 1-1.5 1.5-3.5 1-5.5C26.5 8.5 30 13 30 20c0 6.627-5.373 12-12 12z" fill="#E8873A" opacity=".9"/>
+          <path d="M18 28c-3.314 0-6-2.686-6-6 0-2.5 1.5-4.5 3-5.5 0 1.5.8 2.8 2 3.5C17 17.5 18 15 18 13c0 3 2 5 3 6 .5-.8.8-1.8.7-2.8C23.5 17.5 24 19 24 22c0 3.314-2.686 6-6 6z" fill="#F5A55C"/>
+        </svg>
+      </div>
+      <div class="footer-brand">Acende<span>.</span>Marketing</div>
+    </div>
+    <div class="footer-info">
+      Proposta válida por 15 dias<br>
+      © 2025 — Todos os direitos reservados
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
